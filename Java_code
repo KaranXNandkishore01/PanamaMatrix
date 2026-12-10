@@ -1,0 +1,61 @@
+//Core Java program that calculates the final market price by adding 18% GST.
+
+import java.util.Scanner;
+
+public class MarketPriceCalculator {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final double GST_RATE = 18.0; // Standard 18% GST
+
+        System.out.println("--- Welcome to the Market Price Calculator ---");
+        System.out.print("Please enter the selling price of the item (₹): ");
+
+        // Check if the user entered a valid number
+        if (!scanner.hasNextDouble()) {
+            System.out.println("Oops! That doesn't look like a valid price. Please enter a number next time.");
+            scanner.close();
+            return;
+        }
+
+        double sellingPrice = scanner.nextDouble();
+
+        // Make sure the price isn't negative
+        if (sellingPrice < 0) {
+            System.out.println("Price cannot be negative. Please try again with a valid amount.");
+        } else {
+            // Calculate GST and final market price
+            double gstAmount = (sellingPrice * GST_RATE) / 100;
+            double finalMarketPrice = sellingPrice + gstAmount;
+
+            // Display a neat, easy-to-read breakdown
+            System.out.println("\n--- Price Breakdown ---");
+            System.out.printf("Selling Price : ₹%.2f%n", sellingPrice);
+            System.out.printf("GST (18%%)     : ₹%.2f%n", gstAmount);
+            System.out.println("-----------------------");
+            System.out.printf("Final Price   : ₹%.2f%n", finalMarketPrice);
+        }
+
+        scanner.close();
+    }
+}
+
+------------------------------------------------------------------------
+
+//  Output :
+//  --- Welcome to the Market Price Calculator ---
+//  Please enter the selling price of the item (₹): 1000
+
+//  --- Price Breakdown ---
+//  Selling Price : ₹1000.00  
+//  GST (18%)     : ₹180.00
+//  -----------------------
+//  Final Price   : ₹1180.00
+
+
+
+
+
+
+
+
